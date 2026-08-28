@@ -52,14 +52,14 @@ From a project's spec book, SubPro:
 - **Answers questions about the book.** Plain-language chat scoped to the spec book
   or the log, with citations that jump to the page or the row.
 
-Exports Excel and CSV that import into Procore, Autodesk, and Bluebeam.
+Exports Excel and CSV that import into the platform your project already runs on.
 
 ## What SubPro does not do
 
 Worth stating plainly, because this category oversells constantly:
 
-- It **does not replace your system of record.** Keep Procore, Autodesk, Bluebeam,
-  or Newforma. SubPro hands off to them.
+- It **does not replace your system of record.** Keep the project platform you
+  already run. SubPro hands off to it.
 - It **does not claim a complete or perfect read** of a project manual. Every row is
   meant to be reviewed, and the app flags what it is unsure of rather than hiding it.
 - It **is not autonomous.** SubPro drafts. People decide.
