@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SubPro Interactive Demo | Spec Book to Submittal Log</title>
+<meta name="description" content="Click through how SubPro turns a project manual into a drafted submittal log, with every row citing its source page, then assembles the submittal packages." />
+<meta property="og:title" content="SubPro Interactive Demo" />
+<meta property="og:description" content="Six steps from a 900-page project manual to a reviewable submittal log and assembled submittal packages." />
+<style>
+  :root{--ink:#06111f;--card:#0b1d31;--fg:#eaf1f9;--muted:#93a7bf;--orange:#ff6b13;--line:#17324f;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  .logo{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kicker{font-size:13px;color:var(--muted)}
+  h1{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.3px;margin:10px 0 4px}
+  .lede{color:var(--muted);font-size:15px;max-width:720px;margin-bottom:18px}
+  .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .35s ease}
+  .stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink);aspect-ratio:1440/940}
+  .stage img{width:100%;height:100%;object-fit:contain;display:block}
+  .spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease}
+  .spot.on{opacity:1}
+  .spot b{position:absolute;background:rgba(6,17,31,.72)}
+  .spot u{position:absolute;border:2px solid var(--orange);border-radius:6px;
+    box-shadow:0 0 0 3px rgba(255,107,19,.25);animation:pulse 1.9s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,107,19,.25)}50%{box-shadow:0 0 0 9px rgba(255,107,19,0)}}
+  .panel{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-top:18px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .num{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:1.5px;padding-top:3px;white-space:nowrap}
+  .panel h2{font-size:18px;margin-bottom:4px}
+  .panel p{color:var(--muted);font-size:15px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 20px;font-weight:600;border:1px solid var(--line);
+    background:transparent;color:var(--fg)}
+  button.primary{background:var(--orange);color:#0b0f16;border-color:var(--orange)}
+  button:disabled{opacity:.35;cursor:default}
+  .dots{display:flex;gap:7px;margin-left:auto}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;display:block}
+  .dots i.on{background:var(--orange)}
+  .end{margin-top:22px;border-top:1px solid var(--line);padding-top:20px;font-size:14.5px;color:var(--muted)}
+  .end a{color:var(--orange);font-weight:600}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+  @media(max-width:640px){.panel{grid-template-columns:1fr}.dots{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">SubPro</span>
+    <span class="kicker">Interactive demo · <span id="pos">1 of 6</span></span>
+  </header>
+  <h1>From the project manual to the submittal packages</h1>
+  <p class="lede">Six real screens from the application. Click through at your own pace. Nothing here is a mockup.</p>
+
+  <div class="bar"><i id="prog"></i></div>
+
+  <div class="stage" id="stage">
+    <img id="shot" alt="" class="on" />
+    <div class="spot" id="spot"><b id="t"></b><b id="b"></b><b id="l"></b><b id="r"></b><u id="box"></u></div>
+  </div>
+
+  <div class="panel">
+    <div class="num" id="stepno">STEP 01</div>
+    <div><h2 id="title"></h2><p id="body"></p></div>
+  </div>
+
+  <div class="controls">
+    <button id="prev">&larr; Back</button>
+    <button id="next" class="primary">Next &rarr;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="hint">Use the arrow keys to move between steps.</p>
+
+  <p class="end">
+    SubPro drafts. People decide. Every row is meant to be reviewed, and the application flags what it is
+    unsure of rather than hiding it.
+    <a href="https://sub-pro-ai.com/build-my-log?utm_source=github&utm_medium=demo&utm_campaign=oss&utm_content=demo_end">Send one spec book and see a real log</a>,
+    or read more at
+    <a href="https://sub-pro-ai.com/?utm_source=github&utm_medium=demo&utm_campaign=oss&utm_content=demo_end2">sub-pro-ai.com</a>.
+  </p>
+</div>
+
+<script>
+// Spotlight rects are percentages of the frame, measured against the real screenshots.
+// Frames without a rect show full, rather than guessing at UI positions.
+const STEPS = [
+  { img:"img/01-project.webp", t:"Start with the book you already have",
+    d:"Create the project, then upload the project manual. One PDF, up to a thousand pages. Scanned sheets fall back to OCR." },
+  { img:"img/02-reading.webp", t:"SubPro reads every section",
+    d:"One structured pass per CSI section. Sections that hit a limit are retried and surfaced as warnings, never dropped quietly." },
+  { img:"img/03-log.webp", t:"The log drafts itself",
+    d:"One row per required submittal, numbered under your project number, carrying its spec section, type, and the manufacturers and products the book names.",
+    r:{x:1.2,y:12.8,w:22,h:42} },
+  { img:"img/04-source.webp", t:"Every row cites its page",
+    d:"This is the part that matters. Click a row and the viewer jumps to the page, with the exact sentence that created the requirement highlighted. A row you cannot trace is a row you cannot defend.",
+    r:{x:1.2,y:7.2,w:67,h:6.6} },
+  { img:"img/05-products.webp", t:"Product documents map to the requirement",
+    d:"Pick the manufacturer and product, and SubPro resolves them against its catalog: fulfilled, partial, still researching, or not found, with the missing document kinds listed." },
+  { img:"img/06-transmittal.webp", t:"Assembled behind your own form",
+    d:"The transmittal cover renders on your company's existing form, with the cut sheets merged behind it into one submittal package, ready to send and track." }
+];
+
+const $=id=>document.getElementById(id);
+let i=0;
+
+STEPS.forEach((_,n)=>{
+  const d=document.createElement("i");
+  d.onclick=()=>go(n);
+  $("dots").appendChild(d);
+});
+
+// preload so stepping never shows a blank frame
+STEPS.forEach(s=>{ const im=new Image(); im.src=s.img; });
+
+function go(n){
+  i=Math.max(0,Math.min(STEPS.length-1,n));
+  const s=STEPS[i];
+  $("shot").src=s.img;
+  $("shot").alt=s.t;
+  $("title").textContent=s.t;
+  $("body").textContent=s.d;
+  $("stepno").textContent="STEP "+String(i+1).padStart(2,"0");
+  $("pos").textContent=(i+1)+" of "+STEPS.length;
+  $("prog").style.width=((i+1)/STEPS.length*100)+"%";
+  $("prev").disabled=(i===0);
+  $("next").textContent=(i===STEPS.length-1)?"Start over":"Next →";
+  [...$("dots").children].forEach((d,n2)=>d.classList.toggle("on",n2===i));
+
+  // four dim panels around the region leave the region itself clear
+  if(s.r){
+    const {x,y,w,h}=s.r;
+    $("t").style.cssText=`left:0;top:0;width:100%;height:${y}%`;
+    $("b").style.cssText=`left:0;top:${y+h}%;width:100%;height:${100-y-h}%`;
+    $("l").style.cssText=`left:0;top:${y}%;width:${x}%;height:${h}%`;
+    $("r").style.cssText=`left:${x+w}%;top:${y}%;width:${100-x-w}%;height:${h}%`;
+    $("box").style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    $("spot").classList.add("on");
+  } else {
+    $("spot").classList.remove("on");
+  }
+}
+
+$("next").onclick=()=>go(i===STEPS.length-1?0:i+1);
+$("prev").onclick=()=>go(i-1);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(i===STEPS.length-1?0:i+1);
+  if(e.key==="ArrowLeft")go(i-1);
+});
+go(0);
+</script>
+</body>
+</html>

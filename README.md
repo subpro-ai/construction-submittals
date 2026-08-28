@@ -9,6 +9,11 @@ log and submittal packages out.
 
 ---
 
+## Interactive demo
+
+[**Click through the product**](https://subpro-ai.github.io/construction-submittals/demo/) - six real screens, from the project manual
+to the assembled submittal packages. No sign-up.
+
 ## What this repository is
 
 Two things:
