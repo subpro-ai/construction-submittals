@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SubPro | Submittal Automation for Construction Teams</title>
+<meta name="description" content="SubPro reads the project manual, drafts a submittal log with source citations, assembles the submittal packages, and builds the closeout record as the job runs. Human review on every row." />
+<meta name="keywords" content="submittal software, submittal log automation, construction submittal software, submittal register, spec book extraction, project manual, CSI MasterFormat, transmittal software, submittal package software, construction document automation" />
+<meta property="og:title" content="SubPro | Submittal Automation for Construction Teams" />
+<meta property="og:description" content="Most submittal tools build you a list. SubPro helps build the submittals. Spec book in, drafted log and submittal packages out, every row citing its page." />
+<meta property="og:url" content="https://sub-pro-ai.com" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --ink:#06111f; --navy:#08223d; --card:#0b1d31; --card2:#0e2440;
+    --fg:#eaf1f9; --muted:#93a7bf; --orange:#ff6b13; --sky:#5aa9e6;
+    --line:#17324f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--ink); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:980px; margin:0 auto; padding:48px 24px 80px; }
+  a { color:var(--sky); }
+  .logo { font-size:15px; letter-spacing:4px; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .badge { display:inline-block; font-size:12.5px; letter-spacing:.6px; padding:5px 14px; border-radius:999px;
+    border:1px solid #23415f; color:#c3d4e8; background:rgba(255,107,19,.10); margin:20px 0; text-transform:uppercase; }
+  h1 { font-size:clamp(32px,5.6vw,52px); line-height:1.15; margin:0 0 18px; letter-spacing:-.5px; }
+  h1 .accent { color:var(--orange); }
+  .sub { font-size:18.5px; color:#c3d2e4; max-width:760px; }
+  .sub strong { color:#fff; font-weight:600; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:34px 0 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; text-align:center; }
+  .stat b { display:block; font-size:22px; color:var(--orange); line-height:1.3; }
+  .stat span { font-size:13px; color:var(--muted); }
+  h2 { font-size:27px; margin:60px 0 8px; letter-spacing:-.3px; }
+  .section-note { color:var(--muted); margin-bottom:22px; max-width:760px; }
+  ul, ol { list-style:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+  .grid li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .grid strong { display:block; color:#fff; margin-bottom:6px; font-size:16px; }
+  .grid span { color:var(--muted); font-size:14.5px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; }
+  .steps li { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .steps em { display:block; font-style:normal; color:var(--orange); font-size:12.5px; letter-spacing:1.4px;
+    text-transform:uppercase; margin-bottom:8px; font-weight:600; }
+  .steps strong { display:block; font-size:16px; margin-bottom:6px; color:#fff; }
+  .steps span { color:var(--muted); font-size:14.5px; }
+  .flat { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  .flat li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+    font-size:14.5px; color:var(--muted); }
+  .flat strong { display:block; color:#fff; margin-bottom:4px; font-size:15.5px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; color:#fff; }
+  details p { color:var(--muted); font-size:14.5px; margin-top:8px; }
+  .cta { display:inline-block; background:var(--orange); color:#0b0f16; font-size:17px; font-weight:700;
+    padding:14px 30px; border-radius:12px; text-decoration:none; margin:34px 0 6px; }
+  .cta:hover { opacity:.9; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .cta-sec { display:inline-block; border:1px solid #2a4a6b; color:var(--fg); font-size:16px; font-weight:600;
+    padding:13px 24px; border-radius:12px; text-decoration:none; }
+  .note { font-size:13.5px; color:var(--muted); margin-top:28px; max-width:800px;
+    border-top:1px solid var(--line); padding-top:22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo">SubPro</div>
+  <span class="badge">Spec book in · Drafted log and submittal packages out</span>
+  <h1>Submittal automation for <span class="accent">construction teams</span></h1>
+  <p class="sub">
+    Most submittal tools build you a list. <strong>SubPro helps build the submittals.</strong>
+    Start with the project manual you already have. The log drafts itself, every row citing
+    its page. The submittal packages assemble around that log. The closeout record builds as
+    the job runs. Your team reviews and decides.
+  </p>
+
+  <div class="cta-row">
+    <a class="cta" href="https://sub-pro-ai.com/?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=hero_cta" target="_blank" rel="noopener">
+      Visit sub-pro-ai.com &rarr;
+    </a>
+    <a class="cta-sec" href="https://sub-pro-ai.com/how-subpro-works?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=hero_secondary" target="_blank" rel="noopener">
+      See how it works
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>Every row</b><span>Cited to its spec book page</span></div>
+    <div class="stat"><b>Every row</b><span>Reviewed by a person</span></div>
+    <div class="stat"><b>8 states</b><span>Tracked from draft to closeout</span></div>
+    <div class="stat"><b>Excel &amp; CSV</b><span>Imports to Procore, Autodesk, Bluebeam</span></div>
+  </div>
+
+  <h2>What SubPro Does</h2>
+  <p class="section-note">Everything below is shipped and in daily use. Nothing here is a roadmap item.</p>
+  <ul class="grid">
+    <li><strong>Drafts the submittal log</strong><span>One row per required submittal, grouped by CSI division, with the specified manufacturers and products populated on every row.</span></li>
+    <li><strong>Cites the source page</strong><span>Click any row to jump to the page in the built-in PDF viewer with the cited text highlighted. No guessing where a requirement came from.</span></li>
+    <li><strong>Assembles submittal packages</strong><span>Transmittal cover rendered on your own company form, with the manufacturer cut sheets merged into a single reviewable PDF.</span></li>
+    <li><strong>Emails and tracks the response</strong><span>Send from the app, then track each submittal through approved, approved as noted, revise and resubmit, or rejected. Stamped returns are stored per submittal.</span></li>
+    <li><strong>Builds a front-loaded schedule</strong><span>Every row gets its own submit-by date in construction order, with procurement drop-dead warnings when a late submittal cannot be on site in time.</span></li>
+    <li><strong>Handles addenda properly</strong><span>The reissued book is diffed section against section. Unchanged sections carry their rows over verbatim, so a revision does not churn work you already reviewed.</span></li>
+  </ul>
+
+  <h2>How It Works</h2>
+  <p class="section-note">Four steps from a bound project manual to a reviewable handoff.</p>
+  <ol class="steps">
+    <li><em>Step 1</em><strong>Provide the spec book</strong><span>Upload the project manual your team already has. Scanned pages fall back to OCR.</span></li>
+    <li><em>Step 2</em><strong>The log drafts itself</strong><span>One structured pass per CSI section builds the log, with manufacturers, products, and a source page on every row.</span></li>
+    <li><em>Step 3</em><strong>Your team reviews</strong><span>Edit, merge, split, or remove rows. SubPro flags what it is unsure of instead of hiding it.</span></li>
+    <li><em>Step 4</em><strong>Submit and track</strong><span>Assemble the submittal packages, send them, and follow each one through the architect's response to closeout.</span></li>
+  </ol>
+
+  <h2>What It Reads in the Project Manual</h2>
+  <p class="section-note">Section by section, with deterministic floors underneath the extraction so known structures are never missed quietly.</p>
+  <ul class="flat">
+    <li><strong>Submittal requirements</strong><span>Product data, shop drawings, samples, schedules, certificates, closeout documents.</span></li>
+    <li><strong>Named manufacturers</strong><span>Acceptable manufacturers and basis-of-design products called out in PART 2.</span></li>
+    <li><strong>Register tables</strong><span>Div 00 and Div 01 submittal registers harvested directly where the book provides them.</span></li>
+    <li><strong>Schedule types</strong><span>PART 3 schedules and named artifacts pulled as their own rows.</span></li>
+  </ul>
+
+  <h2>What You Get Back</h2>
+  <ul class="grid">
+    <li><strong>The submittal log</strong><span>CSI-sorted, filterable, searchable, with status and flag columns, exportable to Excel or CSV.</span></li>
+    <li><strong>The submittal packages</strong><span>A single PDF per submittal: your transmittal form on top, the product documents behind it.</span></li>
+    <li><strong>The submittal schedule</strong><span>Submit-by, approval-by, and need-on-site dates per row, with long-lead and at-risk flags. Exports to an Excel Gantt.</span></li>
+    <li><strong>The closeout record</strong><span>Status history, response dates, notes, and the architect's stamped returns, versioned and kept with the submittal.</span></li>
+  </ul>
+
+  <h2>Who Uses SubPro</h2>
+  <p class="section-note">Built for the person who received the project manual on Friday afternoon for Monday's meeting.</p>
+  <ul class="grid">
+    <li><strong>Submittal coordinators</strong><span>The log stops being a weekend of transcription and becomes a review pass.</span></li>
+    <li><strong>Project engineers</strong><span>Every requirement traces back to a page, so a question from the field has an answer in seconds.</span></li>
+    <li><strong>Specialty subcontractors</strong><span>Mechanical, electrical, fire protection, glazing, doors and hardware. The trades that live in PART 2.</span></li>
+    <li><strong>Small and mid-size general contractors</strong><span>Teams already in Procore or Bluebeam who still read the book and assemble by hand.</span></li>
+    <li><strong>Project managers</strong><span>A front-loaded schedule that says which submittal has to go out this week to keep procurement whole.</span></li>
+    <li><strong>Closeout</strong><span>The turnover record is assembled during the job instead of reconstructed at the end of it.</span></li>
+  </ul>
+
+  <h2>Where It Fits</h2>
+  <p class="section-note">SubPro is not a system of record and does not try to become one.</p>
+  <ul class="flat">
+    <li><strong>Keep your platform</strong><span>Procore, Autodesk, Bluebeam and Newforma stay where they are.</span></li>
+    <li><strong>Handoff is Excel</strong><span>The reviewed log exports to Excel or CSV and imports into the tool your project already runs on.</span></li>
+    <li><strong>Your own transmittal</strong><span>Packages are rendered on your company's existing transmittal form, not a SubPro template.</span></li>
+    <li><strong>Your book stays yours</strong><span>The spec book PDF is stored on your own machine. Cloud processing is process-and-release.</span></li>
+  </ul>
+
+
+  <h2>Open Reference Material</h2>
+  <p class="section-note">Free to use, adapt, and put in your own company handbook under CC BY 4.0. No sign-up, no email wall.</p>
+  <ul class="grid">
+    <li><strong><a href="https://github.com/devittjohn08-crypto/construction-submittals/blob/main/reference/spec-to-submittal-checklist.md">Spec-to-submittal checklist</a></strong><span>The six phases from receiving a project manual to a clean handoff, with the step most people skip called out.</span></li>
+    <li><strong><a href="https://github.com/devittjohn08-crypto/construction-submittals/blob/main/reference/submittal-types.md">Submittal types</a></strong><span>Plain-language definitions of product data, shop drawings, samples, mock-ups, certificates, test reports, design data, and closeout submittals.</span></li>
+    <li><strong><a href="https://sub-pro-ai.com/spec-to-submittal-checklist?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=ref_xlsx">Checklist (Excel)</a></strong><span>The same checklist as a fill-in workbook, ungated.</span></li>
+    <li><strong><a href="https://sub-pro-ai.com/submittal-log-template?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=ref_template">Submittal log template (Excel)</a></strong><span>A 14-column log with type and status dropdowns, matching the format SubPro exports.</span></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>What does SubPro actually automate?</summary>
+    <p>The reading, the transcription, and the assembly. It drafts the submittal log from the project manual, populates manufacturers and products, cites every row to its page, and assembles the submittal packages behind your transmittal. People still review and decide.</p>
+  </details>
+  <details>
+    <summary>How is this different from a submittal log builder?</summary>
+    <p>Most tools produce the register: a list of what you owe. SubPro carries it further, mapping manufacturer and product documents to those requirements and assembling the submittal packages you actually send.</p>
+  </details>
+  <details>
+    <summary>Does it replace Procore or Autodesk?</summary>
+    <p>No. SubPro is an assistant layer in front of the system of record. The reviewed log exports to Excel and CSV for import into Procore, Autodesk, or Bluebeam.</p>
+  </details>
+  <details>
+    <summary>Is the output trustworthy without review?</summary>
+    <p>No, and SubPro does not present it that way. Every row is meant to be reviewed, the app flags what it is unsure of, and each row links back to the source page so a reviewer can check the requirement against the book in one click.</p>
+  </details>
+  <details>
+    <summary>What happens when an addendum arrives?</summary>
+    <p>Upload the reissued book. SubPro diffs it section against section and shows a change set of added, modified, and removed rows. Your live log is untouched until you apply it, and unchanged sections carry over verbatim.</p>
+  </details>
+  <details>
+    <summary>Where does the spec book live?</summary>
+    <p>On your own machine. SubPro runs as a Windows desktop application with cloud processing; the cloud processes the book and releases it rather than keeping a copy.</p>
+  </details>
+  <details>
+    <summary>Can I ask questions about the project manual?</summary>
+    <p>Yes. There is a chat drawer scoped to either the spec book or the log, answering in plain language with clickable citations that jump to the spec page or the log row.</p>
+  </details>
+  <details>
+    <summary>What does it cost?</summary>
+    <p>Pricing is quoted per project scope rather than published. Start with a fit call at sub-pro-ai.com.</p>
+  </details>
+
+  <div class="cta-row">
+    <a class="cta" href="https://sub-pro-ai.com/build-my-log?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=footer_cta" target="_blank" rel="noopener">
+      Send one spec book &rarr;
+    </a>
+    <a class="cta-sec" href="https://sub-pro-ai.com/?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=footer_secondary" target="_blank" rel="noopener">
+      sub-pro-ai.com
+    </a>
+  </div>
+
+  <p class="note">
+    This page is published from the SubPro reference repository on GitHub. The product is a
+    Windows desktop application with cloud processing, not a browser demo, so there is nothing to
+    run here. SubPro drafts and people decide: extraction is reviewed by a human on every row, and
+    no complete or perfect read of a project manual is claimed or implied. The reference material
+    linked above is CC BY 4.0. Full product detail, data handling, and a fit call are at
+    <a href="https://sub-pro-ai.com/?utm_source=github&amp;utm_medium=github_pages&amp;utm_campaign=oss&amp;utm_content=note">sub-pro-ai.com</a>.
+  </p>
+</div>
+</body>
+</html>
